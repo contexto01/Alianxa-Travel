@@ -28,12 +28,35 @@ const regionNames: Record<string, string> = {
   oceania: 'Oceanía',
   africa: 'África'
 }
+
+// Datos estructurados (SEO): lista de destinos con precio desde y migas de pan
+const siteURL = Astro.site ?? new URL('https://alianxatravel.org')
+const itemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  itemListElement: destinos.map((destino, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    url: new URL(`/co/destinos/${destino.slug}`, siteURL).toString(),
+    name: `${destino.data.nombre}, ${destino.data.pais}`
+  }))
+}
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Inicio', item: siteURL.toString() },
+    { '@type': 'ListItem', position: 2, name: 'Destinos', item: new URL('/destinos/', siteURL).toString() }
+  ]
+}
 ---
 
 <Layout
   title="Todos los Destinos | Viajes Nacionales e Internacionales — Alianxa Travel"
   description="Explora todos nuestros destinos disponibles. Viajes a Europa, América, Asia, Oceanía y más. Paquetes personalizados desde Colombia con Alianxa Travel."
 >
+  <script type="application/ld+json" set:html={JSON.stringify(itemListSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
   <Header />
 
   <main>

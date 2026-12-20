@@ -35,7 +35,7 @@ planes:
     tag: '🔥 MÁS POPULAR'
     destacado: true
   - estrellas: 5
-    precio: 699
+    precio: 749
     precioCOP: 1599000
     label: 'Premium'
     tag: 'Experiencia de Lujo'
