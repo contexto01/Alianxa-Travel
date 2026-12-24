@@ -7,9 +7,9 @@ export interface Props {
 }
 
 const {
-  title = 'Alianxa Travel | Tu mundo, tu viaje — Agencia de Viajes Colombia',
+  title = 'Alianxa Travel | Agencia de viajes en Medellín, Colombia',
   description = 'Alianxa Travel, tu agencia de viajes en Colombia. Paquetes nacionales e internacionales, experiencias personalizadas a los mejores destinos del mundo. ¡Cotiza ahora!',
-  ogImage = '/Logo.webp',
+  ogImage = '/og-alianxa.jpg',
   locale = 'es_CO'
 } = Astro.props
 
@@ -38,6 +38,7 @@ const ogImageAbsolute = ogImage.startsWith('http')
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Alianxa Travel" />
+    {canonicalURL && <meta property="og:url" content={canonicalURL} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageAbsolute} />
@@ -47,11 +48,11 @@ const ogImageAbsolute = ogImage.startsWith('http')
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image" content={ogImageAbsolute} />
 
     <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="/Logo.webp" />
-    <link rel="icon" type="image/png" href="/Logo.png" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <!-- Structured Data -->
@@ -61,17 +62,27 @@ const ogImageAbsolute = ogImage.startsWith('http')
         "@type": "TravelAgency",
         "name": "Alianxa Travel",
         "description": "Agencia de viajes que ofrece paquetes nacionales e internacionales personalizados.",
-        "url": "https://alianxatravel.org",
+        "url": "https://alianxatravel.org/",
+        "logo": "https://alianxatravel.org/Logo.webp",
+        "image": "https://alianxatravel.org/og-alianxa.jpg",
         "telephone": "+573028349824",
         "email": "reservas.alianxatravel@gmail.com",
         "address": {
           "@type": "PostalAddress",
-          "addressLocality": "Bogotá",
+          "streetAddress": "Carrera 29 A 7 B 50",
+          "addressLocality": "Medellín",
+          "addressRegion": "Antioquia",
           "addressCountry": "CO"
         },
+        "openingHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "08:00",
+          "closes": "19:00"
+        },
         "sameAs": [
-          "https://www.instagram.com/alianxatravel",
-          "https://www.facebook.com/alianxatravel"
+          "https://www.instagram.com/alianxa_travel/",
+          "https://www.facebook.com/people/Alianxa-Travel/61580056082865/"
         ]
       }
     </script>

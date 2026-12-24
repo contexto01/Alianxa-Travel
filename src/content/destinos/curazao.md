@@ -4,6 +4,7 @@ pais: 'Curazao'
 region: 'caribe'
 duracion: '5 Días / 4 Noches'
 descripcion: 'Un paraíso caribeño con playas cristalinas, arquitectura colorida y experiencias únicas.'
+actualizado: '2026-12-23'
 precioDesde: 699
 precioDesdeCOP: 2190000
 moneda: 'USD'

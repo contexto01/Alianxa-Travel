@@ -4,6 +4,7 @@ pais: 'México'
 region: 'norteamerica'
 duracion: '7 Días / 6 Noches'
 descripcion: 'Una experiencia completa combinando cultura, historia y playas paradisíacas.'
+actualizado: '2026-12-23'
 precioDesde: 899
 precioDesdeCOP: 2890000
 moneda: 'USD'
@@ -54,7 +55,7 @@ tours:
     imagen: '/mexicoIMG/portada.webp'
 seo:
   title: 'Viaje CDMX y Cancún 2026 | 7 días desde $2.890.000 COP'
-  description: 'Descubre Ciudad de México y Cancún en un solo viaje con tours completos.'
+  description: 'Ciudad de México y Cancún en un solo viaje de 7 días y 6 noches: vuelo, hotel, traslados y tours a Teotihuacán, Xochimilco, Xcaret y Chichén Itzá.'
 cta:
   texto: 'Quiero esta promo CDMX + Cancún'
   whatsapp: 'Hola! Quiero información de la promo CDMX y Cancún'

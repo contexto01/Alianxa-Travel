@@ -1,5 +1,19 @@
 ---
+import { getCollection } from 'astro:content'
 
+interface Props {
+  pais?: 'co' | 'ec'
+}
+
+const { pais = 'co' } = Astro.props
+const destinos = await getCollection('destinos')
+const enlaces = [
+  { texto: 'Inicio', href: '/#inicio' },
+  { texto: 'Quiénes somos', href: '/#nosotros' },
+  { texto: 'Destinos', href: '/destinos/' },
+  { texto: 'Promociones', href: '/#promociones' },
+  { texto: 'Contacto', href: '/#contacto' }
+]
 ---
 
 <footer class="bg-brand-navy text-white">
@@ -81,7 +95,7 @@
         <!-- Social links -->
         <div class="flex gap-3">
           <a
-            href="http://facebook.com/people/Alianxa-Travel/61580056082865/#"
+            href="https://www.facebook.com/people/Alianxa-Travel/61580056082865/"
             target="_blank"
             rel="noopener"
             aria-label="Facebook"
@@ -142,10 +156,10 @@
         <h3 class="text-brand-teal font-extrabold text-base mb-5">Enlaces rápidos</h3>
         <ul class="space-y-2.5">
           {
-            ['Inicio', 'Quiénes somos', 'Destinos', 'Promociones', 'Contacto'].map((link) => (
+            enlaces.map((link) => (
               <li>
                 <a
-                  href={`#${link === 'Inicio' ? 'inicio' : link === 'Quiénes somos' ? 'nosotros' : link.toLowerCase()}`}
+                  href={link.href}
                   class="text-gray-400 hover:text-white text-sm transition-colors flex items-center gap-1.5 group"
                 >
                   <svg
@@ -157,7 +171,7 @@
                   >
                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
                   </svg>
-                  {link}
+                  {link.texto}
                 </a>
               </li>
             ))
@@ -170,12 +184,10 @@
         <h3 class="text-brand-teal font-extrabold text-base mb-5">Destinos populares</h3>
         <ul class="space-y-2.5">
           {
-            ['Cartagena', 'San Andrés', 'Cancún', 'Punta Cana'].map((dest) => (
+            destinos.map((dest) => (
               <li>
                 <a
-                  href={`https://wa.me/573028349824?text=Quiero%20informaci%C3%B3n%20sobre%20${encodeURIComponent(dest)}`}
-                  target="_blank"
-                  rel="noopener"
+                  href={`/${pais}/destinos/${dest.slug}/`}
                   class="text-gray-400 hover:text-white text-sm transition-colors flex items-center gap-1.5 group"
                 >
                   <svg
@@ -187,7 +199,7 @@
                   >
                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
                   </svg>
-                  {dest}
+                  {dest.data.nombre}
                 </a>
               </li>
             ))

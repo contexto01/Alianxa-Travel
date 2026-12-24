@@ -4,6 +4,7 @@ pais: 'Colombia'
 region: 'sudamerica'
 duracion: '5 Días / 4 Noches'
 descripcion: 'Naturaleza, cultura cafetera y paisajes únicos en el corazón de Colombia.'
+actualizado: '2026-12-23'
 precioDesde: 599
 precioDesdeCOP: 1890000
 moneda: 'USD'

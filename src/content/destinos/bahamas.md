@@ -5,6 +5,7 @@ pais: 'Bahamas'
 region: 'caribe'
 duracion: '5 Días / 4 Noches'
 descripcion: 'Playas rosadas, aguas cristalinas y experiencias únicas en el Caribe.'
+actualizado: '2026-12-23'
 precioDesde: 718
 precioDesdeCOP: 2250000
 moneda: 'USD'

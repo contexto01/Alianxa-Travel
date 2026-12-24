@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content'
 import Layout from '../../layouts/Layout.astro'
 import Header from '../../components/Header.astro'
 import Footer from '../../components/Footer.astro'
+import MonedaSelector from '../../components/MonedaSelector.astro'
 import WhatsAppFloat from '../../components/WhatsAppFloat.astro'
 
 const destinos = await getCollection('destinos')
@@ -16,6 +17,8 @@ const destinosPorRegion = destinos.reduce(
   },
   {} as Record<string, typeof destinos>
 )
+
+const enCOP = (valor?: number) => (valor ?? 0).toLocaleString('es-CO')
 
 const regionNames: Record<string, string> = {
   europa: 'Europa',
@@ -37,7 +40,7 @@ const itemListSchema = {
   itemListElement: destinos.map((destino, index) => ({
     '@type': 'ListItem',
     position: index + 1,
-    url: new URL(`/co/destinos/${destino.slug}`, siteURL).toString(),
+    url: new URL(`/co/destinos/${destino.slug}/`, siteURL).toString(),
     name: `${destino.data.nombre}, ${destino.data.pais}`
   }))
 }
@@ -52,8 +55,8 @@ const breadcrumbSchema = {
 ---
 
 <Layout
-  title="Todos los Destinos | Viajes Nacionales e Internacionales — Alianxa Travel"
-  description="Explora todos nuestros destinos disponibles. Viajes a Europa, América, Asia, Oceanía y más. Paquetes personalizados desde Colombia con Alianxa Travel."
+  title="Destinos y paquetes todo incluido | Alianxa Travel"
+  description="Compara precios de paquetes todo incluido a San Andrés, Cartagena, Santa Marta, Medellín, Eje Cafetero, Cancún, Punta Cana, Curazao y Bahamas."
 >
   <script type="application/ld+json" set:html={JSON.stringify(itemListSchema)} />
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
@@ -84,8 +87,8 @@ const breadcrumbSchema = {
           <span class="text-brand-yellow">destinos</span>
         </h1>
         <p class="text-xl text-white/80 mb-8 max-w-2xl mx-auto">
-          Más de {destinos.length} destinos en todo el mundo esperándote. Desde playas paradisíacas
-          hasta ciudades icónicas.
+          {destinos.length} destinos en Colombia, México y el Caribe con plan todo incluido. Desde playas
+          paradisíacas hasta ciudades icónicas.
         </p>
         <a
           href="#destinos"
@@ -108,10 +111,13 @@ const breadcrumbSchema = {
               <p class="text-gray-500 text-lg">Los favoritos de nuestros viajeros</p>
             </div>
 
+            <MonedaSelector />
+
             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {destinosDestacados.map((destino) => (
                 <a
-                  href={`/co/destinos/${destino.slug}`}
+                  href={`/co/destinos/${destino.slug}/`}
+                  data-destino={destino.slug}
                   class="group block bg-white rounded-2xl overflow-hidden shadow-card hover:shadow-card-hover transition-all duration-300 hover:-translate-y-2"
                 >
                   <div class="relative h-56 overflow-hidden">
@@ -149,7 +155,8 @@ const breadcrumbSchema = {
                       <div>
                         <p class="text-xs text-gray-400 mb-1">Desde</p>
                         <p class="text-2xl font-black text-brand-red">
-                          ${destino.data.precioDesde}
+                          <span data-precio="co">${enCOP(destino.data.precioDesdeCOP)} COP</span>
+                          <span data-precio="ec" hidden>${destino.data.precioDesde} USD</span>
                         </p>
                       </div>
                       <span class="text-brand-blue font-bold text-sm group-hover:translate-x-1 transition-transform">
@@ -200,7 +207,8 @@ const breadcrumbSchema = {
                 <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
                   {destinos.map((destino) => (
                     <a
-                      href={`/co/destinos/${destino.slug}`}
+                      href={`/co/destinos/${destino.slug}/`}
+                  data-destino={destino.slug}
                       class="group block bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300"
                     >
                       <div class="relative h-40 overflow-hidden">
@@ -221,7 +229,8 @@ const breadcrumbSchema = {
                           <div>
                             <p class="text-xs text-gray-400">Desde</p>
                             <p class="text-xl font-black text-brand-dark">
-                              ${destino.data.precioDesde}
+                              <span data-precio="co">${enCOP(destino.data.precioDesdeCOP)} COP</span>
+                              <span data-precio="ec" hidden>${destino.data.precioDesde} USD</span>
                             </p>
                           </div>
                           <span class="text-brand-blue text-xs font-bold group-hover:translate-x-1 transition-transform">

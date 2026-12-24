@@ -52,3 +52,9 @@ src/
   styles/
     global.css               → Tailwind + clases utilitarias
 ```
+
+## SEO: qué mantener al día
+
+- Al cambiar precio o contenido de un destino, actualizar `actualizado: 'AAAA-MM-DD'` en su `.md`: es la fecha del sitemap.
+- Los precios de la portada y de `/destinos/` salen de `precioDesdeCOP` y `precioDesde` de cada destino. No se escriben aparte.
+- Las redirecciones están en `public/_redirects` (Cloudflare). Los enlaces internos llevan barra final: `/co/destinos/cancun/`.

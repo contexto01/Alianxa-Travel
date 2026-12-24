@@ -1,0 +1,8 @@
+# Redirecciones permanentes que aplica Cloudflare (301).
+# /ec/destinos es temporal (302): tendrá listado propio más adelante.
+/co/destinos /destinos/ 301
+/co/destinos/ /destinos/ 301
+/ec/destinos /destinos/ 302
+/ec/destinos/ /destinos/ 302
+/destinos/:slug /co/destinos/:slug/ 301
+/destinos/:slug/ /co/destinos/:slug/ 301
