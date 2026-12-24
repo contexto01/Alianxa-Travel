@@ -3,6 +3,7 @@ import { getCollection, type CollectionEntry } from 'astro:content'
 import Layout from '../../../layouts/Layout.astro'
 import Header from '../../../components/Header.astro'
 import Footer from '../../../components/Footer.astro'
+import OtrosDestinos from '../../../components/OtrosDestinos.astro'
 import WhatsAppFloat from '../../../components/WhatsAppFloat.astro'
 
 export async function getStaticPaths() {
@@ -11,17 +12,18 @@ export async function getStaticPaths() {
   return paises.flatMap((pais) =>
     destinos.map((destino) => ({
       params: { pais, slug: destino.slug },
-      props: { destino, pais }
+      props: { destino, pais, otros: destinos.filter((d) => d.slug !== destino.slug) }
     }))
   )
 }
 
 type Props = {
   destino: CollectionEntry<'destinos'>
-  pais: string
+  pais: 'co' | 'ec'
+  otros: CollectionEntry<'destinos'>[]
 }
 
-const { destino, pais } = Astro.props
+const { destino, pais, otros } = Astro.props
 const { Content } = await destino.render()
 const heroImages = destino.data.heroImages ?? [destino.data.imagen]
 const hasHeroCarousel = heroImages.length > 1
@@ -68,7 +70,7 @@ const jsonLd = JSON.stringify({
   '@type': 'TouristDestination',
   name: destino.data.nombre,
   description: destino.data.descripcion,
-  image: destino.data.imagen,
+  image: new URL(destino.data.imagen, Astro.site).href,
   touristType: ['familias', 'parejas', 'aventura'],
   containedInPlace: {
     '@type': 'Country',
@@ -493,6 +495,8 @@ function leadEventParams(plan: { estrellas: number }, displayPrecio: number): st
       </div>
     </section>
 
+    <OtrosDestinos destinos={otros} titulo="Otros destinos todo incluido" pais={pais} />
+
   </main>
 
   <!-- Sticky CTA móvil -->
@@ -512,7 +516,7 @@ function leadEventParams(plan: { estrellas: number }, displayPrecio: number): st
     </a>
   </div>
 
-  <Footer />
+  <Footer pais={pais} />
   <WhatsAppFloat />
 </Layout>
 

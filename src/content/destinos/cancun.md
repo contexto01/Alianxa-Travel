@@ -4,6 +4,7 @@ pais: 'México'
 region: 'caribe'
 duracion: '5 Días / 4 Noches'
 descripcion: 'Playas de arena blanca, cenotes, cultura maya y parques temáticos en uno de los destinos más famosos del mundo.'
+actualizado: '2026-12-23'
 precioDesde: 799
 precioDesdeCOP: 2490000
 moneda: 'USD'
@@ -54,7 +55,7 @@ tours:
     imagen: '/cancunIMG/2.webp'
 seo:
   title: 'Viajes a Cancún 2026 | Todo Incluido desde $2.490.000 COP'
-  description: 'Disfruta Cancún con tours a Xcaret, Chichén Itzá, Cozumel y más.'
+  description: 'Paquete a Cancún todo incluido de 5 días y 4 noches: vuelo, hotel 4 o 5 estrellas, traslados y tours a Xcaret, Chichén Itzá y Cozumel.'
 cta:
   texto: 'Quiero esta promo a Cancún'
   whatsapp: 'Hola! Quiero información de la promo a Cancún'

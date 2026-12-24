@@ -4,6 +4,7 @@ pais: 'República Dominicana'
 region: 'caribe'
 duracion: '5 Días / 4 Noches'
 descripcion: 'Resorts 5 estrellas, playas paradisíacas y experiencias premium en uno de los destinos más exclusivos del Caribe.'
+actualizado: '2026-12-23'
 precioDesde: 880
 precioDesdeCOP: 2790000
 moneda: 'USD'

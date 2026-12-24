@@ -4,6 +4,7 @@ pais: 'Colombia'
 region: 'sudamerica'
 duracion: '4 Días / 3 Noches'
 descripcion: 'La ciudad de la eterna primavera te espera con cultura, café, innovación y experiencias únicas en un plan todo incluido.'
+actualizado: '2026-12-23'
 precioDesde: 649
 precioDesdeCOP: 1299000
 moneda: 'USD'

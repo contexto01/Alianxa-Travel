@@ -6,6 +6,7 @@ import Hero from '../components/Hero.astro'
 import WhyUs from '../components/WhyUs.astro'
 import Destinations from '../components/Destinations.astro'
 import Packages from '../components/Packages.astro'
+import OtrosDestinos from '../components/OtrosDestinos.astro'
 import SeasonalPromos from '../components/SeasonalPromos.astro'
 import Continental from '../components/Continental.astro'
 import CTA from '../components/CTA.astro'
@@ -23,16 +24,20 @@ const regiones = await getCollection('regiones')
 const destinosDestacados = destinos.filter((d) => d.data.destacado).slice(0, 6)
 const paquetesImperdibles = paquetes.filter((p) => p.data.tipo === 'imperdible').slice(0, 3)
 const promocionesDestacadas = promociones.filter((p) => p.data.destacada).slice(0, 6)
+// Destinos que no salen en promociones: también se enlazan desde la portada
+const enPromocion = new Set(promocionesDestacadas.map((p) => p.data.slugName))
+const otrosDestinos = destinos.filter((d) => !enPromocion.has(d.slug))
 ---
 
 <Layout
-  title="Alianxa Travel | Tu mundo, tu viaje — Agencia de Viajes Colombia"
-  description="Alianxa Travel, tu agencia de viajes en Colombia. Paquetes nacionales e internacionales personalizados. Viaja a Cancún, Punta Cana, París, Nueva York y más. ¡Cotiza ahora!"
+  title="Alianxa Travel | Agencia de viajes en Medellín, Colombia"
+  description="Agencia de viajes en Medellín con paquetes todo incluido: vuelo, hotel, traslados y tours a San Andrés, Cartagena, Santa Marta, Cancún y Punta Cana."
 >
   <Header />
   <main>
     <Hero />
-    <SeasonalPromos promociones={promocionesDestacadas} />
+    <SeasonalPromos promociones={promocionesDestacadas} destinos={destinos} />
+    <OtrosDestinos destinos={otrosDestinos} titulo="Más destinos todo incluido" />
     <WhyUs />
     <!-- <Destinations destinos={destinosDestacados} /> -->
     <!-- <Packages paquetes={paquetesImperdibles} /> -->

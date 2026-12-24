@@ -1,0 +1,46 @@
+---
+import type { CollectionEntry } from 'astro:content'
+
+interface Props {
+  destinos: CollectionEntry<'destinos'>[]
+  titulo: string
+  // País fijo (fichas). Sin país se muestran las dos monedas y decide MonedaSelector.
+  pais?: 'co' | 'ec'
+}
+
+const { destinos, titulo, pais } = Astro.props
+const base = pais ?? 'co'
+const cop = (d: CollectionEntry<'destinos'>) =>
+  `$${(d.data.precioDesdeCOP ?? 0).toLocaleString('es-CO')} COP`
+const usd = (d: CollectionEntry<'destinos'>) => `$${d.data.precioDesde} USD`
+---
+
+<section class="py-14 lg:py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-2xl md:text-3xl font-black text-brand-navy text-center mb-8">{titulo}</h2>
+    <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {
+        destinos.map((d) => (
+          <li>
+            <a
+              href={`/${base}/destinos/${d.slug}/`}
+              data-destino={pais ? undefined : d.slug}
+              class="block h-full bg-slate-50 border border-slate-200 rounded-xl p-5 hover:border-brand-teal hover:shadow-md transition-all duration-300"
+            >
+              <span class="block font-extrabold text-brand-navy">Viajes a {d.data.nombre}</span>
+              <span class="block text-sm text-slate-600 mt-1">
+                Desde{' '}
+                {base === 'co' && <span data-precio={pais ? undefined : 'co'}>{cop(d)}</span>}
+                {pais !== 'co' && (
+                  <span data-precio={pais ? undefined : 'ec'} hidden={!pais}>
+                    {usd(d)}
+                  </span>
+                )}
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

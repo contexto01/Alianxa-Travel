@@ -4,6 +4,7 @@ pais: 'Colombia'
 region: 'caribe'
 duracion: '4 Días / 3 Noches'
 descripcion: 'Playas paradisíacas, historia colonial y experiencias únicas en el corazón del Caribe colombiano'
+actualizado: '2026-12-23'
 precioDesde: 500
 precioDesdeCOP: 1199900
 moneda: 'USD'

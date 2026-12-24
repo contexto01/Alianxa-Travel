@@ -1,0 +1,53 @@
+---
+// Cambia los precios entre COP (Colombia) y USD (Ecuador) en la misma página.
+// Muestra u oculta los elementos con data-precio="co|ec" y actualiza los enlaces con data-destino.
+---
+
+<div class="flex justify-center mb-10">
+  <div
+    class="inline-flex gap-1 p-1 bg-white border border-slate-200 rounded-full shadow-sm"
+    role="group"
+    aria-label="País y moneda de los precios"
+  >
+    <button type="button" class="moneda-btn" data-moneda="co" aria-pressed="true">Colombia · COP</button>
+    <button type="button" class="moneda-btn" data-moneda="ec" aria-pressed="false">Ecuador · USD</button>
+  </div>
+</div>
+
+<style>
+  .moneda-btn {
+    @apply px-4 py-2 rounded-full text-sm font-bold text-slate-600 transition-colors;
+  }
+  .moneda-btn[aria-pressed='true'] {
+    @apply bg-brand-navy text-white;
+  }
+</style>
+
+<script>
+  const CLAVE = 'alianxa-pais'
+  const botones = document.querySelectorAll<HTMLButtonElement>('[data-moneda]')
+
+  function aplicar(pais: string) {
+    botones.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.moneda === pais)))
+    document.querySelectorAll<HTMLElement>('[data-precio]').forEach((el) => {
+      el.hidden = el.dataset.precio !== pais
+    })
+    document.querySelectorAll<HTMLAnchorElement>('a[data-destino]').forEach((a) => {
+      a.href = `/${pais}/destinos/${a.dataset.destino}/`
+    })
+  }
+
+  botones.forEach((b) =>
+    b.addEventListener('click', () => {
+      const pais = b.dataset.moneda ?? 'co'
+      aplicar(pais)
+      try {
+        localStorage.setItem(CLAVE, pais)
+      } catch {}
+    })
+  )
+
+  try {
+    if (localStorage.getItem(CLAVE) === 'ec') aplicar('ec')
+  } catch {}
+</script>

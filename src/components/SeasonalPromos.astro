@@ -1,11 +1,15 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import MonedaSelector from './MonedaSelector.astro';
 
 interface Props {
   promociones: CollectionEntry<'promociones'>[];
+  destinos: CollectionEntry<'destinos'>[];
 }
 
-const { promociones } = Astro.props;
+const { promociones, destinos } = Astro.props;
+// Los precios salen de la ficha del destino, para que portada y ficha digan lo mismo
+const fichas = new Map(destinos.map((d) => [d.slug as string, d.data]));
 const promocionesOrdenadas = [...promociones].sort((a, b) => {
   if (a.data.destacada !== b.data.destacada) {
     return a.data.destacada ? -1 : 1;
@@ -25,6 +29,8 @@ console.log('Promociones ordenadas:', promocionesOrdenadas.map(p => ({ nombre: p
       <h2 class="section-title">Aprovecha nuestras<br /><span class="text-brand-navy">ofertas especiales</span></h2>
       <p class="section-subtitle">Vive la aventura de tu vida con los mejores paquetes del mercado</p>
     </div>
+
+    <MonedaSelector />
 
     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
       {promocionesOrdenadas.map((promo, i) => (
@@ -52,11 +58,16 @@ console.log('Promociones ordenadas:', promocionesOrdenadas.map(p => ({ nombre: p
 
           <!-- Card body -->
           <div class="p-5">
-            <div class="flex items-baseline gap-1 mb-4">
-              <span class="text-gray-400 text-sm">Desde</span>
-              <span class="text-3xl font-black text-brand-amber">${promo.data.precio}</span>
-              <span class="text-gray-400 text-sm">{promo.data.moneda} por persona</span>
-            </div>
+            <p class="mb-4 text-gray-400 text-sm">
+              Desde{' '}
+              <span data-precio="co">
+                <span class="text-3xl font-black text-brand-amber">${(fichas.get(promo.data.slugName)?.precioDesdeCOP ?? 0).toLocaleString('es-CO')}</span> COP
+              </span>
+              <span data-precio="ec" hidden>
+                <span class="text-3xl font-black text-brand-amber">${fichas.get(promo.data.slugName)?.precioDesde ?? promo.data.precio}</span> USD
+              </span>{' '}
+              por persona
+            </p>
 
             <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Incluye:</p>
             <ul class="space-y-1 mb-5">
@@ -72,7 +83,8 @@ console.log('Promociones ordenadas:', promocionesOrdenadas.map(p => ({ nombre: p
 
             <a
 
-              href={`/co/destinos/${promo.data.slugName}`}
+              href={`/co/destinos/${promo.data.slugName}/`}
+              data-destino={promo.data.slugName}
 
               class="block w-full py-3 bg-brand-teal text-white text-center font-black rounded-xl hover:brightness-110 transition-all duration-300 hover:scale-[1.02] hover:shadow-md"
               onclick="fbq('track','Lead')"
@@ -84,7 +96,7 @@ console.log('Promociones ordenadas:', promocionesOrdenadas.map(p => ({ nombre: p
       ))}
     </div>
      <div class="text-center mt-10 reveal">
-       <a href="/co/destinos" class="btn-primary text-base px-8 py-3.5">
+       <a href="/destinos/" class="btn-primary text-base px-8 py-3.5">
         🌍 Ver todos los destinos
       </a>
     </div>

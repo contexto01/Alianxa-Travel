@@ -19,6 +19,7 @@ const destinosCollection = defineCollection({
     ]),
     descripcion: z.string(),
     duracion: z.string().optional(),
+    actualizado: z.string().optional(), // AAAA-MM-DD del último cambio de contenido; va al sitemap
     precioDesde: z.number(),
     precioDesdeCOP: z.number().optional(),
     moneda: z.string().default('USD'),
