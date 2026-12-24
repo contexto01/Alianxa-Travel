@@ -1,5 +1,12 @@
 ---
+interface Props {
+  /** Enlace de WhatsApp de «Cotizar ahora». Las fichas pasan el suyo, con destino y precio. */
+  cotizarURL?: string
+}
 
+const {
+  cotizarURL = 'https://wa.me/573028349824?text=Hola!%20Quiero%20cotizar%20un%20viaje%20con%20Alianxa%20Travel'
+} = Astro.props
 ---
 
 <header
@@ -51,7 +58,9 @@
       <!-- CTA + Hamburger -->
       <div class="flex items-center gap-3">
         <a
-          href="#cotizar"
+          href={cotizarURL}
+          target="_blank"
+          rel="noopener"
           class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 bg-brand-teal text-white font-bold rounded-full text-sm transition-all duration-300 hover:brightness-110 hover:scale-105 hover:shadow-lg"
           onclick="fbq('track','Lead')"
         >
@@ -119,7 +128,10 @@
         >
         <div class="px-4 pt-2">
           <a
-            href="#cotizar"
+            href={cotizarURL}
+            target="_blank"
+            rel="noopener"
+            onclick="fbq('track','Lead')"
             class="block w-full text-center py-3 bg-brand-teal text-white font-bold rounded-full"
             >✈ Cotizar ahora</a
           >
