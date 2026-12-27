@@ -4,13 +4,15 @@ export interface Props {
   description?: string
   ogImage?: string
   locale?: string
+  alternates?: { hreflang: string; href: string }[]
 }
 
 const {
   title = 'Alianxa Travel | Agencia de viajes en Medellín, Colombia',
   description = 'Alianxa Travel, tu agencia de viajes en Colombia. Paquetes nacionales e internacionales, experiencias personalizadas a los mejores destinos del mundo. ¡Cotiza ahora!',
   ogImage = '/og-alianxa.jpg',
-  locale = 'es_CO'
+  locale = 'es_CO',
+  alternates = []
 } = Astro.props
 
 const canonicalURL = Astro.site ? new URL(Astro.url.pathname, Astro.site) : ''
@@ -34,6 +36,7 @@ const ogImageAbsolute = ogImage.startsWith('http')
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="theme-color" content="#0A2540" />
     {canonicalURL && <link rel="canonical" href={canonicalURL} />}
+    {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />

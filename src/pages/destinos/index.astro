@@ -4,6 +4,7 @@ import Layout from '../../layouts/Layout.astro'
 import Header from '../../components/Header.astro'
 import Footer from '../../components/Footer.astro'
 import MonedaSelector from '../../components/MonedaSelector.astro'
+import DestinosEcuador from '../../components/DestinosEcuador.astro'
 import WhatsAppFloat from '../../components/WhatsAppFloat.astro'
 
 const destinos = await getCollection('destinos')
@@ -247,6 +248,8 @@ const breadcrumbSchema = {
         </div>
       </div>
     </section>
+
+    <DestinosEcuador destinos={destinos} />
 
     <!-- CTA -->
     <section class="py-20 bg-brand-yellow">

@@ -4,7 +4,7 @@ pais: 'Colombia'
 region: 'sudamerica'
 duracion: '5 Días / 4 Noches'
 descripcion: 'Naturaleza, cultura cafetera y paisajes únicos en el corazón de Colombia.'
-actualizado: '2026-12-23'
+actualizado: '2026-12-27'
 precioDesde: 599
 precioDesdeCOP: 1890000
 moneda: 'USD'
@@ -56,7 +56,7 @@ tours:
     descripcion: 'Parque de la Cultura Agropecuaria con experiencias interactivas de campo, naturaleza y sostenibilidad.'
     imagen: '/ejeCafeteroIMG/portada.webp'
 seo:
-  title: 'Viajes al Eje Cafetero 2026 | Plan Todo Incluido desde $1.890.000 COP'
+  title: 'Viajes al Eje Cafetero | Plan Todo Incluido desde $1.890.000 COP'
   description: 'Descubre Salento, Valle del Cocora, Termales de Santa Rosa, Parque del Café y Panaca en un plan todo incluido.'
 cta:
   texto: 'Quiero esta promo al Eje Cafetero'

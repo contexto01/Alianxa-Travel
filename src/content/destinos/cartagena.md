@@ -4,7 +4,7 @@ pais: 'Colombia'
 region: 'caribe'
 duracion: '4 Días / 3 Noches'
 descripcion: 'Historia, playas paradisíacas y experiencias exclusivas en la joya colonial del Caribe colombiano con plan todo incluido.'
-actualizado: '2026-12-23'
+actualizado: '2026-12-27'
 precioDesde: 549
 precioDesdeCOP: 1299900
 moneda: 'USD'
@@ -58,7 +58,7 @@ tours:
     imagen: '/cartagenaIMG/portada.webp'
 noIncluye: 'Día adicional disponible. Consulta por extensión de estadía.'
 seo:
-  title: 'Viajes a Cartagena 2026 | Plan Todo Incluido desde $1.299.900 COP — Súper Promo'
+  title: 'Viajes a Cartagena | Plan Todo Incluido desde $1.299.900 COP — Súper Promo'
   description: 'Descubre Cartagena con un plan todo incluido de 4 días y 3 noches. Vuelos, hotel, cinco islas premium, Bora Bora y más. ¡Reserva ahora!'
   keywords:
     - 'viajes a cartagena'

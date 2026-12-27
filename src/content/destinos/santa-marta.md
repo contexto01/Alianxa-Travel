@@ -4,7 +4,7 @@ pais: 'Colombia'
 region: 'caribe'
 duracion: '4 Días / 3 Noches'
 descripcion: 'Playas paradisíacas, historia colonial y experiencias únicas en el corazón del Caribe colombiano'
-actualizado: '2026-12-23'
+actualizado: '2026-12-27'
 precioDesde: 500
 precioDesdeCOP: 1199900
 moneda: 'USD'
@@ -75,7 +75,7 @@ tours:
     imagen: '/santaMartaIMG/katamaranSantaMarta.webp'
 noIncluye: 'Día adicional disponible. Consulta condiciones y tarifas especiales.'
 seo:
-  title: 'Viajes a Santa Marta 2026 | Plan Todo Incluido desde $1.199.900 COP — Súper Promo'
+  title: 'Viajes a Santa Marta | Plan Todo Incluido desde $1.199.900 COP — Súper Promo'
   description: 'Vive Santa Marta con un plan todo incluido de 4 días y 3 noches. Vuelos, hotel, tours, playas paradisíacas y experiencias inolvidables. ¡Cupos limitados!'
   keywords:
     - 'viajes a santa marta'

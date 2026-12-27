@@ -4,7 +4,7 @@ pais: 'Curazao'
 region: 'caribe'
 duracion: '5 Días / 4 Noches'
 descripcion: 'Un paraíso caribeño con playas cristalinas, arquitectura colorida y experiencias únicas.'
-actualizado: '2026-12-23'
+actualizado: '2026-12-27'
 precioDesde: 699
 precioDesdeCOP: 2190000
 moneda: 'USD'
@@ -53,7 +53,7 @@ tours:
     descripcion: 'Explora el lado salvaje de la isla con acantilados, playas secretas y tortugas marinas.'
     imagen: '/curazaoIMG/portada.webp'
 seo:
-  title: 'Viajes a Curazao 2026 | Todo Incluido desde $2.190.000 COP'
+  title: 'Viajes a Curazao | Todo Incluido desde $2.190.000 COP'
   description: 'Explora Curazao con playas cristalinas, Klein Curazao, Sea Aquarium, Willemstad y experiencias únicas en el Caribe.'
 cta:
   texto: 'Quiero esta promo a Curazao'

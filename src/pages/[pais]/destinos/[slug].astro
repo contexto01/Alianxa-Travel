@@ -65,6 +65,14 @@ function whatsappPlan(stars: number, precio: number) {
 
 const locale = isCOP ? 'es_CO' : 'es_EC'
 
+// Misma página para cada país: le indica a Google cuál mostrar en Colombia y cuál en Ecuador
+const urlPais = (p: 'co' | 'ec') => new URL(`/${p}/destinos/${destino.slug}/`, Astro.site).href
+const alternates = [
+  { hreflang: 'es-CO', href: urlPais('co') },
+  { hreflang: 'es-EC', href: urlPais('ec') },
+  { hreflang: 'x-default', href: urlPais('co') }
+]
+
 const jsonLd = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'TouristDestination',
@@ -119,6 +127,7 @@ function leadEventParams(plan: { estrellas: number }, displayPrecio: number): st
   description={destino.data.seo.description}
   ogImage={destino.data.imagen}
   locale={locale}
+  alternates={alternates}
 >
   <Header cotizarURL={whatsappURL} />
 

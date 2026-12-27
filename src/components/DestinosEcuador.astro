@@ -1,0 +1,31 @@
+---
+import type { CollectionEntry } from 'astro:content'
+
+// Enlaces fijos a las páginas /ec/ (precios en USD), para que personas y buscadores lleguen a ellas
+interface Props {
+  destinos: CollectionEntry<'destinos'>[]
+}
+
+const { destinos } = Astro.props
+---
+
+<section id="ecuador" class="py-16 bg-white border-t border-slate-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <h2 class="text-2xl md:text-3xl font-black text-brand-navy mb-3">¿Nos visitas desde Ecuador?</h2>
+    <p class="text-slate-600 mb-8">Mira los planes con precios en dólares.</p>
+    <ul class="flex flex-wrap justify-center gap-3">
+      {
+        destinos.map((d) => (
+          <li>
+            <a
+              href={`/ec/destinos/${d.slug}/`}
+              class="inline-block px-4 py-2 rounded-full border border-slate-200 text-sm font-semibold text-brand-navy hover:border-brand-teal transition-colors"
+            >
+              {d.data.nombre} desde ${d.data.precioDesde} USD
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

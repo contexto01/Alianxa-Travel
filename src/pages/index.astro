@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content'
 import Layout from '../layouts/Layout.astro'
 import Header from '../components/Header.astro'
 import Hero from '../components/Hero.astro'
+import DestinosEcuador from '../components/DestinosEcuador.astro'
 import WhyUs from '../components/WhyUs.astro'
 import Destinations from '../components/Destinations.astro'
 import Packages from '../components/Packages.astro'
@@ -38,6 +39,7 @@ const otrosDestinos = destinos.filter((d) => !enPromocion.has(d.slug))
     <Hero />
     <SeasonalPromos promociones={promocionesDestacadas} destinos={destinos} />
     <OtrosDestinos destinos={otrosDestinos} titulo="Más destinos todo incluido" />
+    <DestinosEcuador destinos={destinos} />
     <WhyUs />
     <!-- <Destinations destinos={destinosDestacados} /> -->
     <!-- <Packages paquetes={paquetesImperdibles} /> -->
