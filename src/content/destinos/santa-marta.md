@@ -5,7 +5,7 @@ region: 'caribe'
 duracion: '4 Días / 3 Noches'
 descripcion: 'Playas paradisíacas, historia colonial y experiencias únicas en el corazón del Caribe colombiano'
 actualizado: '2026-12-27'
-precioDesde: 500
+precioDesde: 550
 precioDesdeCOP: 1199900
 moneda: 'USD'
 destacado: true
@@ -31,19 +31,19 @@ heroImages:
 tagRegion: 'Caribe Colombiano'
 planes:
   - estrellas: 3
-    precio: 500
+    precio: 550
     precioCOP: 1199900
     label: 'Económico'
     tag: 'Ideal para viajeros prácticos'
     destacado: false
   - estrellas: 4
-    precio: 550
+    precio: 600
     precioCOP: 1499900
     label: 'Recomendado'
     tag: '🔥 MÁS POPULAR'
     destacado: true
   - estrellas: 5
-    precio: 600
+    precio: 650
     precioCOP: 1799000
     label: 'Premium'
     tag: 'Experiencia de Lujo'

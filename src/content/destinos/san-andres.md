@@ -5,7 +5,7 @@ region: 'caribe'
 duracion: '5 Días / 4 Noches'
 descripcion: 'El mar de los siete colores, playas de arena blanca y aventuras únicas en un plan todo incluido en el Caribe colombiano.'
 actualizado: '2026-12-27'
-precioDesde: 705
+precioDesde: 620
 precioDesdeCOP: 1599900
 moneda: 'USD'
 destacado: true
@@ -31,13 +31,13 @@ heroImages:
 tagRegion: 'Caribe Colombiano'
 planes:
   - estrellas: 3
-    precio: 705
+    precio: 620
     precioCOP: 1599900
     label: 'Económico'
     tag: 'Ideal para viajeros prácticos'
     destacado: false
   - estrellas: 4
-    precio: 720
+    precio: 690
     precioCOP: 1899900
     label: 'Recomendado'
     tag: '🔥 MÁS POPULAR'

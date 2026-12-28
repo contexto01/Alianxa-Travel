@@ -5,7 +5,7 @@ region: 'caribe'
 duracion: '4 Días / 3 Noches'
 descripcion: 'Historia, playas paradisíacas y experiencias exclusivas en la joya colonial del Caribe colombiano con plan todo incluido.'
 actualizado: '2026-12-27'
-precioDesde: 549
+precioDesde: 599
 precioDesdeCOP: 1299900
 moneda: 'USD'
 destacado: true
@@ -17,19 +17,19 @@ imagenes:
 tagRegion: 'Caribe Colombiano'
 planes:
   - estrellas: 3
-    precio: 549
+    precio: 599
     precioCOP: 1299900
     label: 'Económico'
     tag: 'Ideal para viajeros prácticos'
     destacado: false
   - estrellas: 4
-    precio: 599
+    precio: 679
     precioCOP: 1599900
     label: 'Recomendado'
     tag: '🔥 MÁS POPULAR'
     destacado: true
   - estrellas: 5
-    precio: 619
+    precio: 749
     precioCOP: 1899000
     label: 'Premium'
     tag: 'Experiencia de Lujo'
