@@ -88,7 +88,7 @@ cta:
   whatsapp: 'Hola!%20Quiero%20información%20de%20la%20Súper%20Promo%20a%20San%20Andrés%20🏝️✈️'
 faqs:
   - pregunta: '¿El precio incluye los vuelos?'
-    respuesta: 'Sí. Los tiquetes aéreos ida y regreso desde Colombia están incluidos en todos los planes, con equipaje de mano de 10 kg.'
+    respuesta: 'Sí. Los tiquetes aéreos ida y regreso están incluidos en todos los planes, con equipaje de mano de 10 kg.'
   - pregunta: '¿Qué cubre el plan todo incluido?'
     respuesta: 'Hospedaje de 5 días y 4 noches, alimentación buffet completa (desayuno, almuerzo y cena), snacks y bebidas ilimitadas, traslados aeropuerto-hotel-aeropuerto e impuestos hoteleros.'
   - pregunta: '¿Hay tarifa especial para niños?'
